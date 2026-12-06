@@ -1,0 +1,13 @@
+import pytest
+import requests
+
+test_data = [
+    (200, "https://httpbin.org/status/200"),
+    (404, "https://httpbin.org/status/404"),
+    (500, "https://httpbin.org/status/500"),
+]
+
+@pytest.mark.parametrize("expected_status, url", test_data)
+def test_status_code(expected_status, url):
+    r = requests.get(url)
+    assert r.status_code == expected_status
