@@ -15,8 +15,8 @@ def test_status_code(expected_status, url):
     print(r.reason)
 
 @pytest.mark.parametrize("code", [
-    pytest.param(200, id="работает"),
-    pytest.param(404, id="известный баг", marks=pytest.mark.xfail),
+    pytest.param(200, id="GET запрос должен вернуть статус 200, тогда тест УСПЕШНЫЙ"),
+    pytest.param(404, id="Известный баг - возвращается статус 404", marks=pytest.mark.xfail),
 ])
 def test_status(code):
     response = requests.get(f"https://httpbin.org/status/{code}")
