@@ -13,3 +13,12 @@ def test_status_code(expected_status, url):
     assert r.status_code == expected_status
     print(r.status_code)
     print(r.reason)
+
+@pytest.mark.parametrize("code", [
+    pytest.param(200, id="работает"),
+    pytest.param(404, id="известный баг", marks=pytest.mark.xfail),
+])
+def test_status(code):
+    response = requests.get(f"https://httpbin.org/status/{code}")
+
+    assert response.status_code == 200

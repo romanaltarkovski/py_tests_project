@@ -8,7 +8,7 @@ URL = "https://httpbin.org/headers"
 def test_custom_header_is_returned():
     """Проверяем, что сервер получил и вернул наш кастомный заголовок."""
     # Отправляем GET-запрос со своим заголовком X-My-Header
-    headers = {"X-My-Header": "pytests-lesson"}
+    headers = {"X-My-Header": "pytests-lesson", "Y-My-Header":"Jerry"}
     response = requests.get(URL, headers=headers)
 
     # Сервер обязан ответить успехом — иначе говорить о заголовках бессмысленно
@@ -19,3 +19,4 @@ def test_custom_header_is_returned():
 
     # Главная проверка: наш заголовок доехал и сервер вернул его в ответе
     assert returned_headers["X-My-Header"] == "pytests-lesson"
+    assert returned_headers["Y-My-Header"] == "Jerry"
